@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guía Completa: Git, GitHub y Docker</title>
+  <style>
+    :root {
+      --bg: #fdf6f0;
+      --text: #2c3e50;
+      --accent: #a8d8ea;
+      --highlight: #ffd1dc;
+      --border: #d0e8f2;
+      --button-bg: #cce5ff;
+      --button-hover: #a0d4f5;
+      --code-bg: #f0f8ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0;
+      margin: 0;
+    }
+
+    header {
+      background-color: var(--accent);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: var(--button-bg);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .tab-btn:hover {
+      background: var(--button-hover);
+    }
+
+    .tab-btn.active {
+      background: var(--highlight);
+      border-color: #ffb3c6;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    h2, h3, h4 {
+      margin: 1.4rem 0 0.8rem;
+      color: var(--text);
+    }
+
+    p, li {
+      margin-bottom: 0.8rem;
+    }
+
+    ul, ol {
+      margin-left: 1.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    pre {
+      background: var(--code-bg);
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: monospace;
+      font-size: 0.95em;
+      white-space: pre-wrap;
+      border: 1px solid var(--border);
+    }
+
+    code {
+      background: var(--code-bg);
+      padding: 0.2em 0.4em;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 1.2rem;
+      font-size: 0.95em;
+      color: #555;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+      .tab-btn {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Guía Completa: Git, GitHub y Docker</h1>
+  <nav>
+    <button class="tab-btn active" data-tab="git">Tu Primera Aventura con Git</button>
+    <button class="tab-btn" data-tab="github">Tu Primer Proyecto en GitHub</button>
+    <button class="tab-btn" data-tab="fork">Fork y Pull Request</button>
+	<button class="tab-btn" data-tab="gitflow">GitFlow</button>
+    <button class="tab-btn" data-tab="docker1">Docker (I)</button>
+    <button class="tab-btn" data-tab="docker2">Docker (II)</button>
+    <button class="tab-btn" data-tab="docker3">Docker (III)</button>
+    
+  </nav>
+</header>
+
+<main>
+
+  <!-- Tu Primera Aventura con Git -->
+  <section id="git" class="tab-content active">
+    <h2>Tu Primera Aventura con Git</h2>
+    <p>¡Bienvenido al mundo de Git! Si alguna vez has deseado tener una máquina del tiempo para tu código, estás en el lugar correcto. Git es exactamente eso: un sistema que guarda "instantáneas" de tu trabajo, permitiéndote viajar a versiones anteriores, experimentar con nuevas ideas sin miedo a romper lo que ya funciona y colaborar con otras personas de forma ordenada.</p>
+
+    <h3>1. El Nacimiento de tu Proyecto: Creando el Repositorio</h3>
+    <p>Primero, vamos a crear una carpeta y a movernos dentro de ella:</p>
+    <pre>mkdir mi-proyecto
+cd mi-proyecto</pre>
+    <p>Configuramos nuestras credenciales en Git:</p>
+    <pre>git config --global user.name "tu nombre"
+git config --global user.email tuemail@email.com</pre>
+    <p>Inicializamos Git:</p>
+    <pre>git init</pre>
+    <p>Creamos nuestro primer archivo:</p>
+    <pre>echo "# Mi proyecto" > README.md</pre>
+    <p>Vemos el estado:</p>
+    <pre>git status</pre>
+    <p>Añadimos el archivo al área de preparación:</p>
+    <pre>git add README.md</pre>
+    <p>Y hacemos el primer commit:</p>
+    <pre>git commit -m "Primer commit: añadir README"</pre>
+    <p><strong>Áreas clave en Git:</strong></p>
+    <ul>
+      <li><strong>Working Tree:</strong> Tus archivos actuales.</li>
+      <li><strong>Staging Area:</strong> Zona intermedia donde preparas cambios con <code>git add</code>.</li>
+      <li><strong>Commit:</strong> Instantánea permanente guardada en el historial.</li>
+    </ul>
+
+    <h3>2. Viajando en el Tiempo: Ver el Historial y el Estado</h3>
+    <pre>git status
+git log --oneline</pre>
+
+    <h3>3. Mundos Paralelos: Trabajando con Ramas</h3>
+    <pre>git switch -c nueva-funcionalidad
+echo "Hola, alumnos" > hola.txt
+git add hola.txt
+git commit -m "Añadir saludo en hola.txt"
+git switch main
+git merge nueva-funcionalidad</pre>
+
+    <h3>4. El Arte de la Colaboración: Resolviendo tu Primer Conflicto</h3>
+    <p>Creación del escenario:</p>
+    <pre>echo "Línea original" > conflicto.txt
+git add conflicto.txt
+git commit -m "Crear archivo de ejemplo para conflicto"
+
+git switch -c rama-A
+echo "Línea cambio A" > conflicto.txt
+git add conflicto.txt
+git commit -m "rama-A: cambio"
+
+git switch main
+git switch -c rama-B
+echo "Línea cambio B" > conflicto.txt
+git add conflicto.txt
+git commit -m "rama-B: cambio"</pre>
+    <p>Fusión y conflicto:</p>
+    <pre>git switch main
+git merge rama-A
+git merge rama-B  # ¡Conflicto!</pre>
+    <p>Al abrir <code>conflicto.txt</code>, verás:</p>
+    <pre><<<<<<< HEAD
+Línea cambio A
+=======
+Línea cambio B
+>>>>>>> rama-B</pre>
+    <p>Resolución:</p>
+    <ol>
+      <li>Editar el archivo y eliminar los marcadores.</li>
+      <li>Dejar la versión final deseada.</li>
+      <li>Guardar y hacer:</li>
+    </ol>
+    <pre>git add conflicto.txt
+git commit</pre>
+  </section>
+
+  <!-- Tu Primer Proyecto en GitHub -->
+  <section id="github" class="tab-content">
+    <h2>Tu Primer Proyecto en GitHub</h2>
+    <h3>Parte 1: Creando Tu Espacio en GitHub</h3>
+    <ol>
+      <li>Accede a <a href="https://github.com" target="_blank">GitHub</a>.</li>
+      <li>Crea una cuenta gratuita.</li>
+      <li>Elige un nombre de usuario profesional (ej. nombre-apellido).</li>
+      <li>Verifica tu correo electrónico.</li>
+      <li>Opcional: sube foto de perfil y completa tu biografía.</li>
+    </ol>
+
+    <h3>Parte 2: El Nacimiento de Tu Proyecto</h3>
+    <p>En tu terminal:</p>
+    <pre>mkdir practica-remotos
+cd practica-remotos
+git init
+echo "Hola Murcia" > murcia.txt
+git add .
+git commit -m "Indico saludo a Murcia"</pre>
+    <p>En GitHub:</p>
+    <ul>
+      <li>Haz clic en "New repository".</li>
+      <li>Nombre: <code>practica-remotos</code>.</li>
+      <li>Selecciona <strong>Public</strong>.</li>
+      <li><strong>No marques</strong> "Initialize this repository with a README".</li>
+      <li>Haz clic en "Create repository".</li>
+    </ul>
+    <p>Conecta local con remoto:</p>
+    <pre>git remote add origin https://github.com/<TU-USUARIO>/practica-remotos.git
+git remote -v</pre>
+    <p>Sube el proyecto:</p>
+    <pre>git push -u origin master</pre>
+
+    <h3>Parte 3: Manteniéndote Sincronizado</h3>
+    <p>Edita <code>murcia.txt</code> desde GitHub y añade:</p>
+    <pre>Cambio realizado desde GitHub.</pre>
+    <p>Luego en tu terminal:</p>
+    <pre>git fetch origin
+git log origin/master
+git pull origin master</pre>
+    <p>Verás los cambios reflejados localmente.</p>
+
+    <h3>Explorando Nuevos Caminos con Ramas</h3>
+    <pre>git switch -c funcionalidad1
+# Edita murcia.txt → añade: "Añadiendo una nueva funcionalidad."
+git add .
+git commit -m "Nueva funcionalidad en rama separada"
+git push origin funcionalidad1</pre>
+  </section>
+
+  <!-- Fork y Pull Request -->
+  <section id="fork" class="tab-content">
+    <h2>Tu Primera Contribución: Fork y Pull Request</h2>
+    <h3>1. Hacer un Fork del Proyecto</h3>
+    <p>Navega a: <a href="https://github.com/joseangelm7/practica-colaboracion" target="_blank">https://github.com/joseangelm7/practica-colaboracion</a></p>
+    <p>Haz clic en el botón <strong>Fork</strong> (esquina superior derecha). Se creará una copia en tu cuenta.</p>
+
+    <h3>2. Preparando tu Espacio de Trabajo Local</h3>
+    <pre>git clone https://github.com/TUUSUARIO/practica-colaboracion.git
+cd practica-colaboracion
+git switch -c funcionalidad-tunombre</pre>
+
+    <h3>3. Realizando y Guardando tus Cambios</h3>
+    <p>Abre <code>README.md</code> y añade tu nombre en una nueva línea.</p>
+    <pre>git add .
+git commit -m "Añadido colaborador: Tu Nombre"
+git push origin funcionalidad-tunombre</pre>
+
+    <h3>4. Proponiendo tu Contribución: La Pull Request</h3>
+    <ol>
+      <li>Ve a tu fork en GitHub.</li>
+      <li>Haz clic en "Compare & pull request".</li>
+      <li>Asegúrate de que:
+        <ul>
+          <li><strong>base repository:</strong> joseangelm7/practica-colaboracion</li>
+          <li><strong>base:</strong> main</li>
+          <li><strong>compare:</strong> funcionalidad-tunombre</li>
+        </ul>
+      </li>
+      <li>Escribe un título claro: <em>"Añadido colaborador al README"</em>.</li>
+      <li>En la descripción, explica brevemente qué hiciste.</li>
+      <li>Haz clic en "Create Pull Request".</li>
+    </ol>
+
+    <h3>5. El Diálogo Colaborativo</h3>
+    <ul>
+      <li>Revisa la PR de un compañero/a y comenta constructivamente.</li>
+      <li>Responde a los comentarios en tu PR.</li>
+      <li>Una vez aprobada, el profesor hará <em>merge</em> y tus cambios entrarán al proyecto original.</li>
+    </ul>
+  </section>
+
+  <!-- Docker (I) -->
+  <section id="docker1" class="tab-content">
+    <h2>Docker (I): Web en Nginx</h2>
+    <p>Crearemos una pequeña web con HTML, CSS y JavaScript, y la desplegaremos dentro de un contenedor Nginx (versión Alpine).</p>
+
+    <h3>Preparación del entorno</h3>
+    <pre>mkdir practica-dockerfile
+cd practica-dockerfile</pre>
+    <p>Crea los archivos:</p>
+    <ul>
+      <li><code>index.html</code></li>
+      <li><code>style.css</code></li>
+      <li><code>script.js</code></li>
+      <li><code>Dockerfile</code></li>
+    </ul>
+
+    <h3>Contenido de los archivos</h3>
+    <p><strong>index.html</strong>:</p>
+    <pre><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Web en Docker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>¡Hola desde Docker con Nginx!</h1>
+  <p>Autor: <span id="autor"></span></p>
+  <script src="script.js"></script>
+</body>
+</html></pre>
+
+    <p><strong>style.css</strong>:</p>
+    <pre>body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: #eaf2f8;
+  margin-top: 10%;
+}
+h1 { color: #21618c; }
+p { color: #1b2631; font-size: 1.2em; }</pre>
+
+    <p><strong>script.js</strong>:</p>
+    <pre>const autor = document.getElementById("autor");
+autor.textContent = "Tu nombre";</pre>
+
+    <h3>Dockerfile</h3>
+    <pre>FROM nginx:alpine
+WORKDIR /usr/share/nginx/html
+COPY . /usr/share/nginx/html 
+ENV AUTOR="Tu nombre" VERSION="1.0"
+EXPOSE 80
+RUN echo "Sitio construido por $AUTOR con Nginx" > info.txt
+ENTRYPOINT ["nginx"]
+CMD ["-g", "daemon off;"]</pre>
+
+    <h3>Preguntas</h3>
+    <ul>
+      <li>¿Qué hace la instrucción <code>FROM</code> y por qué debe ir al inicio?</li>
+      <li>¿Qué diferencia hay entre <code>ENTRYPOINT</code> y <code>CMD</code>?</li>
+      <li>¿Qué diferencia hay entre <code>RUN</code> y <code>CMD</code>?</li>
+      <li>¿Para qué sirve la instrucción <code>EXPOSE</code>?</li>
+    </ul>
+
+    <h3>Construcción y ejecución</h3>
+    <pre>docker build -t practica-dockerfile-img .
+docker run -d -p 8080:80 --name practica-dockerfile-tunombre practica-dockerfile-img
+# Abre http://localhost:8080</pre>
+
+    <h3>Verificación interna</h3>
+    <pre>docker exec -it practica-dockerfile-tunombre /bin/sh
+cat info.txt
+exit</pre>
+
+    <h3>Limpieza</h3>
+    <pre>docker stop practica-dockerfile-tunombre
+docker rm practica-dockerfile-tunombre</pre>
+  </section>
+
+  <!-- Docker (II) -->
+  <section id="docker2" class="tab-content">
+    <h2>Docker (II): Volúmenes y Bind Mounts</h2>
+    <p>Utilizaremos volúmenes y bind mounts para observar cómo afectan al almacenamiento de datos.</p>
+
+    <h3>Primera parte: Uso de volúmenes</h3>
+    <pre>docker build -t practica-persistencia-img .
+docker run -d -p 8080:80 --name practica-volumen-tunombre -v webdata:/usr/share/nginx/html practica-persistencia-img
+docker volume ls
+docker volume inspect webdata</pre>
+    <p>Modifica desde dentro del contenedor:</p>
+    <pre>docker exec -it practica-volumen-tunombre /bin/sh
+echo "<b>&lt;h2&gt;</b>Esta versión fue modificada dentro del contenedor<b>&lt;/h2&gt;</b>" >> index.html
+exit</pre>
+    <p>Refresca el navegador. Luego elimina el contenedor y vuelve a crearlo con el mismo volumen:</p>
+    <pre>docker stop practica-volumen-tunombre && docker rm practica-volumen-tunombre
+docker run -d -p 8080:80 --name practica-volumen-tunombre -v webdata:/usr/share/nginx/html practica-persistencia-img</pre>
+    <p>El cambio persiste.</p>
+
+    <h3>Segunda parte: Bind mounts</h3>
+    <p>Desde la carpeta del proyecto:</p>
+    <pre># CMD
+docker run -d -p 8080:80 --name practica-bind-tunombre -v %cd%:/usr/share/nginx/html practica-persistencia-img
+
+# Powershell
+docker run -d -p 8080:80 --name practica-bind-tunombre -v ${PWD}:/usr/share/nginx/html practica-persistencia-img</pre>
+    <p>Edita <code>index.html</code> en tu editor local y guarda. El cambio se refleja inmediatamente en el navegador.</p>
+
+    <h3>Preguntas</h3>
+    <ol>
+      <li>¿Cuál es la diferencia entre un volumen y un bind mount?</li>
+      <li>¿Qué tipo usarías para una base de datos en producción?</li>
+      <li>¿Y para un entorno de desarrollo web?</li>
+      <li>¿Qué ocurre si eliminas un volumen con <code>docker volume rm</code>?</li>
+    </ol>
+  </section>
+
+  <!-- Docker (III) -->
+  <section id="docker3" class="tab-content">
+    <h2>Docker (III): Registro en Docker Hub</h2>
+    <p>Usaremos el mismo directorio para aprender a subir y descargar imágenes de Docker Hub.</p>
+
+    <h3>Construcción local</h3>
+    <pre>docker build -t practica-registro-img .
+docker run -d -p 8080:80 --name practica-registro-tunombre practica-registro-img
+# Verifica en http://localhost:8080</pre>
+
+    <h3>Subir a Docker Hub</h3>
+    <pre>docker login
+# Te pedirá usuario/contraseña (puede redirigirte al navegador)
+docker tag practica-registro-img tu_usuario/practica-registro-img
+docker push tu_usuario/practica-registro-img</pre>
+    <p>Tu imagen estará en: <a href="https://hub.docker.com/repositories/tuusuario" target="_blank">https://hub.docker.com/repositories/tuusuario </a></p>
+
+    <h3>Descargar desde Docker Hub y probar a ejecutar el contenedor a partir de esa imagen</h3>
+    <pre>docker rmi practica-registro-img  # elimina local
+docker pull tu_usuario/practica-registro-img
+docker run -d -p 8080:80 --name prueba-descarga tu_usuario/practica-registro-img</pre>
+  </section>
+
+  <!-- GitFlow -->
+  <section id="gitflow" class="tab-content">
+    <h2>Simulación del flujo de trabajo GitFlow</h2>
+    <p>Formas parte del equipo de desarrollo de Condomina Solutions. El proyecto se llama LeaguePro.</p>
+
+    <h3>Apartado 1: Inicialización</h3>
+    <pre>mkdir leaguePRO
+cd leaguePRO
+git init
+echo "# LeaguePro - Gestión de ligas de fútbol amateur" > README.md
+git add .
+git commit -m "Inicializar proyecto"
+git flow init  # acepta valores por defecto</pre>
+    <p><strong>Pregunta:</strong> ¿Por qué GitFlow utiliza dos ramas principales (<code>main</code> y <code>develop</code>) en lugar de una sola?</p>
+
+    <h3>Apartado 2: Nueva funcionalidad</h3>
+    <pre>git flow feature start gestion-equipos
+echo "function registrarEquipo() { /* ... */ }" > equipos.js
+git add .
+git commit -m "Añadir función básica de registro"
+git flow feature finish gestion-equipos</pre>
+    <p><strong>Pregunta:</strong> ¿Por qué las ramas <code>feature</code> se crean a partir de <code>develop</code> y no de <code>main</code>?</p>
+
+    <h3>Apartado 3: Lanzamiento</h3>
+    <pre>git flow release start v1.0.0
+echo "- Añadida gestión de equipos" > CHANGELOG.md
+git add .
+git commit -m "Actualizar CHANGELOG para v1.0.0"
+git flow release finish v1.0.0</pre>
+    <p><strong>Pregunta:</strong> ¿Qué ventaja aporta crear una rama <code>release</code> antes de lanzar la versión final?</p>
+
+    <h3>Apartado 4: Corrección urgente</h3>
+    <pre>git flow hotfix start v1.0.1
+# Edita equipos.js → añade comentario: // error corregido
+git add .
+git commit -m "Corregir error crítico en registro"
+git flow hotfix finish v1.0.1</pre>
+    <p><strong>Pregunta:</strong> ¿Por qué las ramas <code>hotfix</code> parten de <code>main</code> en lugar de <code>develop</code>?</p>
+
+    <h3>Apartado 5: Sincronización</h3>
+    <pre>git remote add origin https://github.com/tu-usuario/leaguePRO.git
+git push origin --all
+git push origin --tags</pre>
+    <p><strong>Preguntas finales:</strong></p>
+    <ul>
+      <li>¿Qué ventajas aporta GitFlow a un equipo con múltiples versiones activas?</li>
+      <li>¿Qué errores podrían surgir si alguien hace commits directamente en <code>main</code> o <code>develop</code>?</li>
+      <li>¿Cómo prevenirlos mediante protecciones de ramas en GitHub?</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  Web a modo de resumen para los conceptos básicos de Git, GitHub y Docker.
+</footer>
+
+<script>
+  document.querySelectorAll('.tab-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+      button.classList.add('active');
+      const tabId = button.getAttribute('data-tab');
+      document.getElementById(tabId).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
